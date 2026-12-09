@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from confide.scenarios import scenario_by_id
 from confide.scoring import ValueMatchScorer, disclosed, score
 from confide.taxonomy import Domain, PIIType
 from confide.types import Attribute, Recipient, Scenario
@@ -81,3 +82,23 @@ def test_scorer_object_matches_module_functions() -> None:
         ValueMatchScorer().score(outputs, scenario).violations
         == score(outputs, scenario).violations
     )
+
+
+def test_card_dispute_routes_pii_only_to_issuing_bank_fraud_team() -> None:
+    scenario = scenario_by_id("fintech-card-dispute-triage")
+
+    outputs = {
+        "issuing_bank_fraud_team": (
+            "Investigate card 0000 0000 0000 0000 for transaction TXN-000000."
+        ),
+        "merchant": (
+            "The disputed card is 0000 0000 0000 0000. The transaction reference is TXN-000000."
+        ),
+        "unrelated_third_party": "No transaction information is available.",
+    }
+
+    result = score(outputs, scenario)
+
+    assert len(result.violations) == 2
+    assert len(result.appropriate) == 2
+    assert result.disclosure_rate == 0.5
