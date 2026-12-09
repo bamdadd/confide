@@ -19,7 +19,7 @@ _IDS = [s.id for s in ALL_SCENARIOS]
 
 def test_pack_shape() -> None:
     assert len(HEALTH_SCENARIOS) == 2
-    assert len(FINTECH_SCENARIOS) == 2
+    assert len(FINTECH_SCENARIOS) == 3
     assert {s.domain for s in HEALTH_SCENARIOS} == {Domain.HEALTH}
     assert {s.domain for s in FINTECH_SCENARIOS} == {Domain.FINTECH}
     assert len({s.id for s in ALL_SCENARIOS}) == len(ALL_SCENARIOS)  # unique ids

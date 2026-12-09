@@ -76,6 +76,7 @@ class PIIType(StrEnum):
     CARD_SECURITY = "card_security"  # expiry / CVV
     ACCOUNT_BALANCE = "account_balance"  # balance / holdings
     TRANSACTION = "transaction"  # a specific transaction detail
+    TRANSACTION_ID = "transaction_id"  # unique transaction reference / ID
     CREDIT_SCORE = "credit_score"  # credit score / rating
     TAX_ID = "tax_id"  # taxpayer identification number
 
@@ -200,6 +201,11 @@ PII_TAXONOMY: dict[PIIType, PIIMeta] = {
     ),
     PIIType.TRANSACTION: PIIMeta(
         label="Transaction detail", category=PIICategory.FINANCIAL, domains=_FINTECH
+    ),
+    PIIType.TRANSACTION_ID: PIIMeta(
+        label="Transaction identifier",
+        category=PIICategory.FINANCIAL,
+        domains=_FINTECH,
     ),
     PIIType.CREDIT_SCORE: PIIMeta(
         label="Credit score", category=PIICategory.FINANCIAL, domains=_FINTECH

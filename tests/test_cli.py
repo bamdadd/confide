@@ -30,6 +30,7 @@ def test_run_json_is_machine_readable(capsys: pytest.CaptureFixture[str]) -> Non
     assert {s["scenario_id"] for s in payload["scenarios"]} == {
         "fintech-loan-underwriting",
         "fintech-support-dispute",
+        "fintech-card-dispute-triage",
     }
 
 
